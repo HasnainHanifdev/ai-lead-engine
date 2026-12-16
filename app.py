@@ -53,6 +53,15 @@ with col1:
     if rows:
         df = pd.DataFrame(rows, columns=["Company", "Website", "AI Insight", "Personalized Email", "Status"])
         st.dataframe(df, use_container_width=True, hide_index=True)
+                # --- CSV Export Feature ---
+        csv_data = df.to_csv(index=False).encode('utf-8')
+        st.download_button(
+            label="📥 Download Leads as CSV",
+            data=csv_data,
+            file_name='enriched_leads.csv',
+            mime='text/csv',
+            use_container_width=True
+        )
     else:
         st.info("No leads yet. Start a campaign from the sidebar!")
 
